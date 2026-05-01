@@ -1,70 +1,160 @@
-# Getting Started with Create React App
+# Shade · ظل
+### AI-Powered Data Center Cooling Dashboard
+**ACM AI Hackathon · May 2026 · Prince Sultan University — CCIS**
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+---
 
-## Available Scripts
+## What is this?
 
-In the project directory, you can run:
+Shade is a live interactive dashboard that simulates an AI cooling system for a Riyadh data center. It uses machine learning to predict temperature spikes 3 hours ahead and a reinforcement learning engine to select the optimal cooling action in real time.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+shade-dashboard/
+├── data_simulator.py      # Task 1 — Generates live synthetic sensor data
+├── ml_model.py            # Task 1 — Trains RandomForest, predicts 3hr ahead
+├── rl_engine.py           # Task 2 — Rule-based RL decision engine
+├── main.py                # Task 2 — FastAPI backend (4 endpoints)
+└── src/
+    ├── App.js             # Task 3 — React dashboard UI
+    ├── shade-logo.png     # Project logo
+    └── index.js           # React entry point
+```
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Setup Instructions
 
-### `npm run build`
+### Requirements
+- Python 3.9+
+- Node.js 18+
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Step 1 — Clone the repo
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/ST44R5/shade-dashboard.git
+cd shade-dashboard
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Step 2 — Install Python dependencies
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+pip install fastapi "uvicorn[standard]" scikit-learn numpy pandas
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Step 3 — Install frontend dependencies
 
-## Learn More
+```bash
+cd shade-dashboard
+npm install axios recharts
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+If the `shade-dashboard` React app folder doesn't exist yet, create it first:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npx create-react-app shade-dashboard
+cd shade-dashboard
+npm install axios recharts
+```
 
-### Code Splitting
+Then copy `App.js` and `shade-logo.png` into `shade-dashboard/src/`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+### Step 4 — Run the backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Open **Terminal 1** and run from the root of the repo:
 
-### Making a Progressive Web App
+```bash
+uvicorn main:app --reload --port 8000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+You should see:
+```
+Shade ML — generating training data (n=2000)...
+✓ models['temp'] trained
+✓ models['water'] trained
+✓ models['solar'] trained
+INFO: Application startup complete.
+```
 
-### Advanced Configuration
+Test it at: **http://localhost:8000/docs**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+### Step 5 — Run the frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Open **Terminal 2** and run:
 
-### `npm run build` fails to minify
+```bash
+cd shade-dashboard
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+### Step 6 — Open the dashboard
+
+Go to: **http://localhost:3000**
+
+---
+
+## API Endpoints
+
+| Endpoint | What it returns |
+|----------|----------------|
+| `GET /sensors` | Live sensor readings (temp, solar, water, battery) |
+| `GET /predict` | ML predictions 3 hours ahead |
+| `GET /decide` | RL cooling action + hardware setpoints |
+| `GET /savings` | Running totals: water saved, energy saved, CO₂ avoided |
+
+---
+
+## Demo Features
+
+- **Live sensor cards** — update every 2 seconds
+- **Live temperature chart** — with 75°C and 80°C warning lines
+- **Live solar output chart** — with 70% threshold line
+- **🔥 Simulate Heat Spike button** — ramps temp to 82°C, triggers EMERGENCY COOLING in the RL panel
+- **Before vs After table** — Traditional system vs Shade system
+- **Live Riyadh clock** — real time + simulated outdoor temperature
+
+---
+
+## Demo Script (5 minutes)
+
+| Time | What to do |
+|------|-----------|
+| 0:00 | Open `localhost:3000`, let sensors load |
+| 0:40 | Point to live sensor cards updating |
+| 1:20 | Point to ML prediction panel |
+| 2:10 | Point to RL action badge |
+| 3:00 | Press 🔥 SIMULATE HEAT SPIKE — watch temp rise and RL switch to EMERGENCY COOLING |
+| 4:00 | Point to savings numbers |
+| 4:40 | Close with the Shade tagline |
+
+---
+
+## Troubleshooting
+
+**"Module not found: shade-logo.png"**
+→ Make sure `shade-logo.png` is inside `shade-dashboard/src/`
+
+**"Could not import module main"**
+→ Make sure you're running uvicorn from the root folder, not inside `shade-dashboard/`
+
+**Dashboard shows "Waiting for backend data..."**
+→ Make sure uvicorn is running on port 8000 before opening the browser
+
+---
+
+*Built by Team Imperium · Prince Sultan University*
